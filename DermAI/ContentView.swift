@@ -48,7 +48,7 @@ struct ContentView: View {
         NavigationView {
             Form {
                 Section(header: Text("Prediction Mode")) {
-                    Picker("Engine", selection: $isOfflineMode) {
+                    Picker("Regression Model", selection: $isOfflineMode) {
                         Text("Online").tag(false)
                         Text("Offline").tag(true)
                     }.pickerStyle(.segmented)
@@ -152,7 +152,7 @@ struct ContentView: View {
                         if onlineService.isLoading { ProgressView().frame(maxWidth: .infinity) }
                         else { Text("Analyze with DermAI").bold().frame(maxWidth: .infinity).foregroundColor(.white) }
                     }
-                    .listRowBackground(isOfflineMode ? Color.green : Color.blue)
+                    .listRowBackground(Color.dermAiNavy)
                     .disabled(brand.isEmpty || product.isEmpty)
 
                     // --- RESET BUTTON ---
@@ -205,6 +205,8 @@ struct ContentView: View {
                 allSkinTypes = BrandDataManager.loadSkinTypes()
                 allConcerns = BrandDataManager.loadUniqueConcerns()
             }
+            .scrollContentBackground(.hidden)
+            .background(Color.dermAiSky.ignoresSafeArea())
         }
     }
 
