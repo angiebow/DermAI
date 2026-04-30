@@ -16,13 +16,16 @@ struct MainTabView: View {
             ProfileView()
                 .tabItem { Label("Profile", systemImage: "person.circle") }
             
+            InventoryView() // New Page
+                .tabItem { Label("Inventory", systemImage: "archivebox") }
+            
             ProductListView()
                 .tabItem { Label("Products", systemImage: "sparkles") }
             
             ContentView()
                 .tabItem { Label("DermAI", systemImage: "brain") }
         }
-        .accentColor(.dermAiNavy) // Sets the active tab and button colors globally
+        .accentColor(.dermAiNavy)
         .environmentObject(profileManager)
     }
 }
@@ -30,13 +33,4 @@ struct MainTabView: View {
 class UserProfileManager: ObservableObject {
     @Published var skinType: String = ""
     @Published var personalColor: String = ""
-}
-
-// Temporary Placeholders so your code runs:
-struct ProfileView: View {
-    var body: some View { Text("Personal Color & Skin Analysis") }
-}
-
-struct ProductListView: View {
-    var body: some View { Text("Product Overview & Reviews") }
 }
