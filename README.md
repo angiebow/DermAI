@@ -1,0 +1,1 @@
+DermAI is a native iOS app written in SwiftUI that predicts how a user will rate a skincare product before they buy it. The user enters a brand, product name, category and subcategory, country of origin, up to three ingredients, and their own profile (age range, skin type, and skin concerns). 
